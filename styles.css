@@ -159,7 +159,7 @@ h1 span { color: var(--purple); }
   text-align: center;
 }
 
-.demo img {
+.demo video {
   display: block;
   width: 100%;
   height: auto;
@@ -204,7 +204,7 @@ h2 {
   align-items: start;
 }
 
-.coaching-images img {
+.coaching-images :is(img, video) {
   display: block;
   width: 100%;
   height: auto;
@@ -305,7 +305,7 @@ h2 {
   text-align: center;
 }
 
-.watch-demo img {
+.watch-demo video {
   display: block;
   width: 100%;
   height: auto;
@@ -368,3 +368,30 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
 }
+
+.privacy-policy:not(:target),
+main:has(> #privacy:target) > :not(#privacy) {
+  display: none;
+}
+
+body:has(#privacy:target) .site-header a[href="#privacy"] {
+  color: var(--purple);
+  text-decoration: underline;
+}
+
+.privacy-policy {
+  scroll-margin-top: 12rem;
+  max-width: 720px;
+  padding-block: clamp(40px, 7vw, 84px);
+}
+
+.privacy-policy h1 {
+  margin-bottom: 24px;
+  font-size: clamp(2.5rem, 7vw, 4rem);
+}
+
+.privacy-policy section { margin-top: 32px; }
+.privacy-policy h2 { margin-bottom: 10px; }
+.privacy-policy p { color: var(--muted); line-height: 1.65; }
+.privacy-policy p + p { margin-top: 12px; }
+.privacy-policy a { color: var(--purple); overflow-wrap: anywhere; }
